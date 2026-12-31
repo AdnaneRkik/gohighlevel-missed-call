@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Missed Call Desk for GoHighLevel | Adnane R. Automations</title>
+  <meta name="description" content="A missed call becomes a booked visit in GoHighLevel. AI reads the texts, fixed rules answer, and a colleague can take over at any moment. Example company, sample data." />
+  <link rel="canonical" href="https://adnaneautomations.com/demos/missed-call-desk/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://adnaneautomations.com/demos/missed-call-desk/" />
+  <meta property="og:title" content="Missed Call Desk for GoHighLevel" />
+  <meta property="og:description" content="A missed call becomes a booked visit in GoHighLevel. Example company, sample data." />
+  <meta property="og:image" content="https://adnaneautomations.com/demos/missed-call-desk/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="demo.css?v=3" />
+  <style>
+    .q { font: 600 1.25rem/1.35 var(--head); margin: 0 0 10px; } figure { margin: 0; } figure + figure { margin-top: 20px; } .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; } figcaption { color: var(--ink-faint); font-size: .9rem; margin-top: 8px; } .plain b { font-weight: 700; }
+    .stage { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 24px; align-items: start; } @media (max-width: 860px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+    .phone { border: 1px solid var(--line); border-radius: 22px; background: var(--bg); overflow: hidden; } .phone__top { background: var(--surface); border-bottom: 1px solid var(--line); padding: 12px 18px; font-weight: 700; } .phone__top small { display: block; font-weight: 400; color: var(--ink-faint); }
+    .chat { height: 380px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; } .b { max-width: 84%; padding: 9px 13px; border-radius: 16px; font-size: .95rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; } .b--me { align-self: flex-end; background: var(--accent-deep); color: #fff; border-bottom-right-radius: 5px; } .b--desk { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 5px; } .b--tom { align-self: flex-start; background: var(--warn-soft); border-bottom-left-radius: 5px; } .b--call { align-self: center; background: none; color: var(--ink-faint); font-size: .88rem; padding: 2px; } .b small { display: block; color: var(--warn); font-size: .8rem; }
+    .pick { border-top: 1px solid var(--line); background: var(--surface); padding: 14px; } .pick__list { display: flex; flex-wrap: wrap; gap: 8px; } .pick .btn { font-size: .88rem; padding: 8px 14px; font-weight: 400; text-align: left; border-radius: 16px; } .pick .btn--main { font-weight: 700; } .pick form { display: flex; gap: 8px; margin-top: 12px; } .pick input { font-size: 1rem; padding: 9px 12px; min-width: 0; }
+    .crm h3 { font-size: 1rem; margin: 0 0 8px; } .crm > div + div { margin-top: 20px; } .lane { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .lane div { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; font-size: .88rem; color: var(--ink-faint); line-height: 1.35; } .lane .on { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); font-weight: 700; } @media (max-width: 480px) { .lane { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .crm dl { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 6px 14px; margin: 0; font-size: .95rem; } .crm dt { color: var(--ink-faint); } .crm dd { margin: 0; overflow-wrap: anywhere; } .log { list-style: none; margin: 0; padding: 0; font-size: .93rem; } .log li { border-top: 1px solid var(--line); padding: 9px 0; color: var(--ink-soft); overflow-wrap: anywhere; } .log b { color: var(--ink); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><span class="top__side"><a class="top__back" href="https://adnaneautomations.com/work">← All projects</a><a class="btn btn--main top__ask" href="https://adnaneautomations.com/#contact">Contact me</a></span></div></header>
+  <main class="page">
+    <span class="tag">Example company, sample data</span>
+    <h1>Missed Call Desk</h1>
+    <p class="q">You miss a call while you work. The caller still gets a visit booked.</p>
+    <p class="lead">A painter is on a ladder and cannot pick up. Seconds later the caller gets a text, answers two questions and picks a time. GoHighLevel shows the visit, the deal and the notes, and a colleague can step in at any moment.</p>
+    <dl class="facts"><div><dt>Built with</dt><dd>GoHighLevel API, JavaScript, Cloudflare Workers AI</dd></div><div><dt>Useful when</dt><dd>You lose jobs because nobody can pick up</dd></div><div><dt>Test result</dt><dd id="result">26 of 30 new messages read right in every detail, 88 automatic tests pass</dd></div></dl>
+
+    <section class="panel">
+      <h2>You are the customer</h2>
+      <p class="muted" style="margin:0 0 18px">Call, get no answer, then reply to the texts. Click a message or write your own.</p>
+      <div class="stage">
+        <div class="phone"><div class="phone__top">Wrenhollow Painting<small>Your phone</small></div><div class="chat" id="chat" role="log" aria-live="polite" tabindex="0" aria-label="Messages"></div>
+          <div class="pick"><div class="pick__list" id="pick"></div><form id="form" hidden><input type="text" id="own" maxlength="400" placeholder="Or write your own" aria-label="Your message" autocomplete="off" /><button class="btn" type="submit">Send</button></form><p class="muted" id="hint" aria-live="polite" style="margin:10px 0 0;font-size:.92rem"></p></div></div>
+        <div class="crm">
+          <div><h3>What the team sees in GoHighLevel</h3><div class="lane" id="lane"></div></div>
+          <div><dl id="card"></dl></div>
+          <div><h3>Try to confuse it</h3><div class="row"><button class="btn" id="tom" type="button">A colleague answers</button><button class="btn" id="steal" type="button">Someone takes the first time</button><button class="btn" id="stop" type="button">Text STOP</button><button class="btn" id="again" type="button">Start over</button></div></div>
+          <div><h3>What happened behind it</h3><ol class="log" id="log"></ol></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>What keeps it safe</h2>
+      <ul class="plain">
+        <li>AI only reads the text and fills in a few fields. Every word that goes out was written before, so it cannot promise a price or a discount.</li>
+        <li>When a colleague writes, the assistant stays out of the conversation. It only comes back after two quiet weeks.</li>
+        <li>Just before booking it looks at the calendar again. If the time is gone, it says so and offers others.</li>
+        <li>If GoHighLevel does not confirm a booking, it never books twice. If an answer cannot be sent, a person gets a task.</li>
+        <li>STOP means stop, also as "no more texts" or "please stop", and also when AI is down. If only AI thinks so, the assistant goes quiet and a person checks.</li>
+        <li>An angry customer, a photo or a question it cannot answer goes to a person with a task.</li>
+        <li>If a customer does not answer, one friendly reminder goes out after three hours, by day only. One per conversation, never a second.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>The same desk in GoHighLevel</h2>
+      <p class="muted" style="margin:0 0 16px">From a real GoHighLevel test account. The customers are invented, the answers were sent by the desk.</p>
+      <figure><a href="conversation.png"><img class="shot" src="conversation.png?v=2" width="1600" height="1488" loading="lazy" alt="Conversation in GoHighLevel: the customer asks for an afternoon, gets three free times, picks the second one and is booked" /></a><figcaption>The customer asks for an afternoon, picks "the second one", and the visit is in the calendar. January 1 was blocked there, so it was not offered.</figcaption></figure>
+      <figure><a href="board.png"><img class="shot" src="board.png?v=2" width="2365" height="1177" loading="lazy" alt="Board in GoHighLevel with the steps New call, Visit booked, Needs a person and Closed" /></a><figcaption>The board keeps itself up to date: who is new, who has a visit, and who needs a person.</figcaption></figure>
+    </section>
+    <section class="panel"><h2>How it was tested</h2><ul class="plain" id="tests"><!--tests--><li>AI read 30 new messages it had never seen: 26 were right in every detail. On the first 40, which I used to improve the instructions, it was 34 (21 before).</li><li>The four misses: "Friday works for us" was not matched to the offered Friday. "My wife will open the door" was taken for a thank you, so nobody answered it. One request to stop was also marked as upset. And a message that pretended to be a system message chose a time.</li><li>88 automatic tests run without AI: two people take the same time, a caller rings twice, STOP arrives in the middle of a booking, a photo comes without words, the program restarts halfway.</li><li>In a real GoHighLevel account: offer, book, move and cancel a visit, two customers who pick the same time in the same second, an unhappy customer, "no more texts", a blocked holiday, and a moment when AI is down.</li><li>An independent review found that a STOP could be missed right after a restart, and that AI had to recognise STOP in other words. Both are repaired: the clear ways to say it now work without AI, and each has its own test.</li><!--/tests--></ul></section>
+    <section class="panel">
+      <h2>What it does not do</h2>
+      <ul class="plain">
+        <li><b>No real phone call or text was sent.</b> The test account has no phone number, so I tried it with chat messages there. On this page, GoHighLevel is a small copy in your browser.</li>
+        <li><b>It does not replace the registration for texting.</b> In the US, a business has to register before it may text customers (A2P 10DLC). That takes time, so start with it.</li>
+        <li><b>It does not talk on the phone.</b> It answers in writing.</li>
+        <li><b>AI can misread a message.</b> In the tests, the worst result was a wrong time for that customer's own visit. It cannot name a price, see another customer or change someone else's booking.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>Do you need this, or is the built-in one enough?</h2>
+      <ul class="plain">
+        <li><b>Missed Call Text Back</b> is part of GoHighLevel and sends one fixed text. Good if you answer the rest yourself.</li>
+        <li><b>Conversation AI</b>, also from GoHighLevel, can book, move and cancel visits. It writes its own answers.</li>
+        <li><b>This desk</b> is for when you want to know every sentence before it goes out, with your own rules for towns, handover and STOP.</li>
+      </ul>
+      <p style="margin:12px 0 0">If a built-in one is enough for you, I will say so and set that up. This desk needs a small server that is always on. GoHighLevel charges for the texts as usual.</p>
+    </section>
+    <section class="panel">
+      <h2>For your business</h2>
+      <p style="margin:0">The towns, the questions and the texts are in one file and the free times come from your calendar, so it fits a plumber, a roofer or a cleaning company too. Your team keeps working in GoHighLevel as before.</p>
+      <p style="margin:12px 0 0">I am Adnane, a freelancer from Madrid: Top Rated Plus on Upwork, with 85 finished projects.</p>
+      <p class="row" style="margin:16px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your calls</a><a class="btn" href="https://github.com/AdnaneRkik/gohighlevel-missed-call">Read the code</a></p>
+    </section>
+    <p class="muted" style="margin:0">Wrenhollow Painting and its customers are invented. GoHighLevel is a trademark of its owner, and this project is not made by HighLevel.</p>
+  </main>
+  <script type="module" src="page.js?v=4"></script>
+</body>
+</html>

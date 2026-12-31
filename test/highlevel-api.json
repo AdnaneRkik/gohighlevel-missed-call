@@ -1,0 +1,2237 @@
+{
+ "source": "https://github.com/GoHighLevel/highlevel-api-docs (CC0), read on 2026-12-30",
+ "paths": {
+  "GET /contacts/{contactId}": {
+   "version": "2021-07-28",
+   "scopes": [
+    "contacts.readonly"
+   ],
+   "query": {}
+  },
+  "PUT /contacts/{contactId}": {
+   "version": "2021-07-28",
+   "scopes": [
+    "contacts.write"
+   ],
+   "query": {},
+   "body": {
+    "$ref": "#/components/schemas/UpdateContactDto"
+   }
+  },
+  "POST /contacts/{contactId}/tags": {
+   "version": "2021-07-28",
+   "scopes": [
+    "contacts.write"
+   ],
+   "query": {},
+   "body": {
+    "$ref": "#/components/schemas/TagsDTO"
+   }
+  },
+  "DELETE /contacts/{contactId}/tags": {
+   "version": "2021-07-28",
+   "scopes": [
+    "contacts.write"
+   ],
+   "query": {},
+   "body": {
+    "$ref": "#/components/schemas/TagsDTO"
+   }
+  },
+  "POST /contacts/{contactId}/notes": {
+   "version": "2021-07-28",
+   "scopes": [
+    "contacts.write"
+   ],
+   "query": {},
+   "body": {
+    "$ref": "#/components/schemas/NotesDTO"
+   }
+  },
+  "POST /contacts/{contactId}/tasks": {
+   "version": "2021-07-28",
+   "scopes": [
+    "contacts.write"
+   ],
+   "query": {},
+   "body": {
+    "$ref": "#/components/schemas/CreateTaskParams"
+   }
+  },
+  "GET /conversations/search": {
+   "version": "2021-07-28",
+   "scopes": [
+    "conversations.readonly"
+   ],
+   "query": {
+    "locationId": {
+     "required": false,
+     "type": "string"
+    },
+    "contactId": {
+     "required": false,
+     "type": "string"
+    },
+    "assignedTo": {
+     "required": false,
+     "type": "string"
+    },
+    "followers": {
+     "required": false,
+     "type": "string"
+    },
+    "mentions": {
+     "required": false,
+     "type": "string"
+    },
+    "query": {
+     "required": false,
+     "type": "string"
+    },
+    "sort": {
+     "required": false,
+     "type": "string",
+     "enum": [
+      "asc",
+      "desc"
+     ]
+    },
+    "startAfterDate": {
+     "required": false,
+     "oneOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     ]
+    },
+    "id": {
+     "required": false,
+     "type": "string"
+    },
+    "limit": {
+     "required": false,
+     "type": "number",
+     "minimum": 1,
+     "maximum": 100
+    },
+    "lastMessageType": {
+     "required": false,
+     "type": "string",
+     "enum": [
+      "TYPE_CALL",
+      "TYPE_SMS",
+      "TYPE_EMAIL",
+      "TYPE_SMS_REVIEW_REQUEST",
+      "TYPE_WEBCHAT",
+      "TYPE_SMS_NO_SHOW_REQUEST",
+      "TYPE_CAMPAIGN_SMS",
+      "TYPE_CAMPAIGN_CALL",
+      "TYPE_CAMPAIGN_EMAIL",
+      "TYPE_CAMPAIGN_VOICEMAIL",
+      "TYPE_FACEBOOK",
+      "TYPE_CAMPAIGN_FACEBOOK",
+      "TYPE_CAMPAIGN_MANUAL_CALL",
+      "TYPE_CAMPAIGN_MANUAL_SMS",
+      "TYPE_GMB",
+      "TYPE_CAMPAIGN_GMB",
+      "TYPE_REVIEW",
+      "TYPE_INSTAGRAM",
+      "TYPE_WHATSAPP",
+      "TYPE_CUSTOM_SMS",
+      "TYPE_CUSTOM_EMAIL",
+      "TYPE_CUSTOM_PROVIDER_SMS",
+      "TYPE_CUSTOM_PROVIDER_EMAIL",
+      "TYPE_IVR_CALL",
+      "TYPE_ACTIVITY_CONTACT",
+      "TYPE_ACTIVITY_INVOICE",
+      "TYPE_ACTIVITY_PAYMENT",
+      "TYPE_ACTIVITY_OPPORTUNITY",
+      "TYPE_LIVE_CHAT",
+      "TYPE_LIVE_CHAT_INFO_MESSAGE",
+      "TYPE_ACTIVITY_APPOINTMENT",
+      "TYPE_FACEBOOK_COMMENT",
+      "TYPE_INSTAGRAM_COMMENT",
+      "TYPE_CUSTOM_CALL",
+      "TYPE_INTERNAL_COMMENT",
+      "TYPE_ACTIVITY_EMPLOYEE_ACTION_LOG",
+      "TYPE_EXTERNAL_HUBSPOT_EMAIL",
+      "TYPE_TIKTOK",
+      "TYPE_TIKTOK_COMMENT",
+      "TYPE_RCS",
+      "TYPE_ACTIVITY_WHATSAPP",
+      "TYPE_FACEBOOK_MARKETING_MESSAGE",
+      "TYPE_FACEBOOK_INFO_MESSAGE",
+      "TYPE_SMS_REACTION",
+      "TYPE_FORM_SUBMISSION",
+      "TYPE_ACTIVITY_SLA"
+     ]
+    },
+    "lastMessageAction": {
+     "required": false,
+     "type": "string",
+     "enum": [
+      "automated",
+      "manual"
+     ]
+    },
+    "lastMessageDirection": {
+     "required": false,
+     "type": "string",
+     "enum": [
+      "inbound",
+      "outbound"
+     ]
+    },
+    "status": {
+     "required": false,
+     "type": "string",
+     "enum": [
+      "all",
+      "read",
+      "unread",
+      "starred",
+      "recents"
+     ]
+    },
+    "sortBy": {
+     "required": false,
+     "type": "string",
+     "enum": [
+      "last_manual_message_date",
+      "last_message_date",
+      "score_profile",
+      "overdue_at",
+      "due_at"
+     ]
+    },
+    "sortScoreProfile": {
+     "required": false,
+     "type": "string"
+    },
+    "scoreProfile": {
+     "required": false,
+     "type": "string"
+    },
+    "scoreProfileMin": {
+     "required": false,
+     "type": "number"
+    },
+    "scoreProfileMax": {
+     "required": false,
+     "type": "number"
+    },
+    "startDate": {
+     "required": false,
+     "type": "number"
+    },
+    "endDate": {
+     "required": false,
+     "type": "number"
+    },
+    "lastMessageDateStart": {
+     "required": false,
+     "type": "number"
+    },
+    "lastMessageDateEnd": {
+     "required": false,
+     "type": "number"
+    }
+   }
+  },
+  "GET /conversations/{conversationId}/messages": {
+   "version": "2021-07-28",
+   "scopes": [
+    "conversations/message.readonly"
+   ],
+   "query": {
+    "lastMessageId": {
+     "required": false,
+     "type": "string"
+    },
+    "limit": {
+     "required": false,
+     "type": "number",
+     "minimum": 1,
+     "maximum": 300
+    },
+    "type": {
+     "required": false,
+     "type": "string",
+     "enum": [
+      "TYPE_CALL",
+      "TYPE_SMS",
+      "TYPE_EMAIL",
+      "TYPE_EXTERNAL_HUBSPOT_EMAIL",
+      "TYPE_FACEBOOK",
+      "TYPE_FACEBOOK_COMMENT",
+      "TYPE_GMB",
+      "TYPE_INSTAGRAM",
+      "TYPE_INSTAGRAM_COMMENT",
+      "TYPE_WHATSAPP",
+      "TYPE_ACTIVITY_APPOINTMENT",
+      "TYPE_ACTIVITY_CONTACT",
+      "TYPE_ACTIVITY_INVOICE",
+      "TYPE_ACTIVITY_PAYMENT",
+      "TYPE_ACTIVITY_OPPORTUNITY",
+      "TYPE_LIVE_CHAT",
+      "TYPE_INTERNAL_COMMENTS",
+      "TYPE_ACTIVITY_EMPLOYEE_ACTION_LOG",
+      "TYPE_TIKTOK",
+      "TYPE_TIKTOK_COMMENT",
+      "TYPE_RCS",
+      "TYPE_ACTIVITY_WHATSAPP",
+      "TYPE_FORM_SUBMISSION",
+      "TYPE_ACTIVITY_SLA"
+     ]
+    },
+    "afterMessageId": {
+     "required": false,
+     "type": "string"
+    }
+   }
+  },
+  "POST /conversations/messages": {
+   "version": "2021-07-28",
+   "scopes": [
+    "conversations/message.write"
+   ],
+   "query": {},
+   "body": {
+    "$ref": "#/components/schemas/SendMessageBodyDto"
+   }
+  },
+  "POST /conversations/messages/inbound": {
+   "version": "2021-07-28",
+   "scopes": [
+    "conversations/message.write"
+   ],
+   "query": {},
+   "body": {
+    "$ref": "#/components/schemas/ProcessMessageBodyDto"
+   }
+  },
+  "GET /calendars/": {
+   "version": "2021-07-28",
+   "scopes": [
+    "calendars.readonly"
+   ],
+   "query": {
+    "locationId": {
+     "required": true,
+     "type": "string"
+    },
+    "groupId": {
+     "required": false,
+     "type": "string"
+    },
+    "showDrafted": {
+     "required": false,
+     "type": "boolean"
+    }
+   }
+  },
+  "POST /calendars/": {
+   "version": "2021-07-28",
+   "scopes": [
+    "calendars.write"
+   ],
+   "query": {},
+   "body": {
+    "$ref": "#/components/schemas/CalendarCreateDTO"
+   }
+  },
+  "GET /calendars/{calendarId}/free-slots": {
+   "version": "2021-07-28",
+   "scopes": [
+    "calendars.readonly"
+   ],
+   "query": {
+    "startDate": {
+     "required": true,
+     "type": "number"
+    },
+    "endDate": {
+     "required": true,
+     "type": "number"
+    },
+    "timezone": {
+     "required": false,
+     "type": "string"
+    },
+    "userId": {
+     "required": false,
+     "type": "string"
+    },
+    "userIds": {
+     "required": false,
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "POST /calendars/events/appointments": {
+   "version": "2021-07-28",
+   "scopes": [
+    "calendars/events.write"
+   ],
+   "query": {},
+   "body": {
+    "$ref": "#/components/schemas/AppointmentCreateSchema"
+   }
+  },
+  "PUT /calendars/events/appointments/{eventId}": {
+   "version": "2021-07-28",
+   "scopes": [
+    "calendars/events.write"
+   ],
+   "query": {},
+   "body": {
+    "$ref": "#/components/schemas/AppointmentEditSchema"
+   }
+  },
+  "GET /opportunities/pipelines": {
+   "version": "2021-07-28",
+   "scopes": [
+    "opportunities.readonly"
+   ],
+   "query": {
+    "locationId": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "POST /opportunities/pipelines": {
+   "version": "2021-07-28",
+   "scopes": [
+    "pipelines.create"
+   ],
+   "query": {},
+   "body": {
+    "$ref": "#/components/schemas/CreatePipelineDto"
+   }
+  },
+  "POST /opportunities/": {
+   "version": "2021-07-28",
+   "scopes": [
+    "opportunities.write"
+   ],
+   "query": {},
+   "body": {
+    "$ref": "#/components/schemas/CreateDto"
+   }
+  },
+  "PUT /opportunities/{id}": {
+   "version": "2021-07-28",
+   "scopes": [
+    "opportunities.write"
+   ],
+   "query": {},
+   "body": {
+    "$ref": "#/components/schemas/UpdateOpportunityDto"
+   }
+  },
+  "GET /contacts/{contactId}/appointments": {
+   "version": "2021-07-28",
+   "scopes": [
+    "contacts.readonly"
+   ],
+   "query": {}
+  },
+  "GET /opportunities/search": {
+   "version": "2021-07-28",
+   "scopes": [
+    "opportunities.readonly"
+   ],
+   "query": {
+    "q": {
+     "required": false,
+     "type": "string"
+    },
+    "location_id": {
+     "required": true,
+     "type": "string"
+    },
+    "pipeline_id": {
+     "required": false,
+     "type": "string"
+    },
+    "pipeline_stage_id": {
+     "required": false,
+     "type": "string"
+    },
+    "contact_id": {
+     "required": false,
+     "type": "string"
+    },
+    "status": {
+     "required": false,
+     "type": "string",
+     "enum": [
+      "open",
+      "won",
+      "lost",
+      "abandoned",
+      "all"
+     ]
+    },
+    "assigned_to": {
+     "required": false,
+     "type": "string"
+    },
+    "campaignId": {
+     "required": false,
+     "type": "string"
+    },
+    "id": {
+     "required": false,
+     "type": "string"
+    },
+    "order": {
+     "required": false,
+     "type": "string",
+     "enum": [
+      "added_asc",
+      "added_desc",
+      "asc",
+      "desc"
+     ]
+    },
+    "endDate": {
+     "required": false,
+     "type": "string"
+    },
+    "startAfter": {
+     "required": false,
+     "type": "string"
+    },
+    "startAfterId": {
+     "required": false,
+     "type": "string"
+    },
+    "date": {
+     "required": false,
+     "type": "string"
+    },
+    "country": {
+     "required": false,
+     "type": "string"
+    },
+    "page": {
+     "required": false,
+     "type": "number"
+    },
+    "limit": {
+     "required": false,
+     "type": "number"
+    },
+    "getTasks": {
+     "required": false,
+     "type": "boolean"
+    },
+    "getNotes": {
+     "required": false,
+     "type": "boolean"
+    },
+    "getCalendarEvents": {
+     "required": false,
+     "type": "boolean"
+    }
+   }
+  },
+  "GET /opportunities/{id}": {
+   "version": "2021-07-28",
+   "scopes": [
+    "opportunities.readonly"
+   ],
+   "query": {}
+  }
+ },
+ "schemas": {
+  "CreateTaskParams": {
+   "type": "object",
+   "required": [
+    "title",
+    "dueDate",
+    "completed"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "body": {
+     "type": "string"
+    },
+    "dueDate": {
+     "type": "string"
+    },
+    "completed": {
+     "type": "boolean"
+    },
+    "assignedTo": {
+     "type": "string"
+    }
+   }
+  },
+  "NotesDTO": {
+   "type": "object",
+   "required": [
+    "body"
+   ],
+   "properties": {
+    "userId": {
+     "type": "string"
+    },
+    "body": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    },
+    "color": {
+     "type": "string"
+    },
+    "pinned": {
+     "type": "boolean"
+    }
+   }
+  },
+  "TagsDTO": {
+   "type": "object",
+   "required": [
+    "tags"
+   ],
+   "properties": {
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "FileField": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "key": {
+     "type": "string"
+    },
+    "fieldValue": {
+     "type": "object"
+    },
+    "field_value": {
+     "type": "object"
+    }
+   }
+  },
+  "MultiSelectField": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "key": {
+     "type": "string"
+    },
+    "fieldValue": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "field_value": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "CheckboxField": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "key": {
+     "type": "string"
+    },
+    "fieldValue": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "field_value": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "MonetoryField": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "key": {
+     "type": "string"
+    },
+    "fieldValue": {
+     "oneOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      }
+     ]
+    },
+    "field_value": {
+     "oneOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      }
+     ]
+    }
+   }
+  },
+  "NumericField": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "key": {
+     "type": "string"
+    },
+    "fieldValue": {
+     "oneOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      }
+     ]
+    },
+    "field_value": {
+     "oneOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      }
+     ]
+    }
+   }
+  },
+  "RadioField": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "key": {
+     "type": "string"
+    },
+    "fieldValue": {
+     "type": "string"
+    },
+    "field_value": {
+     "type": "string"
+    }
+   }
+  },
+  "SingleSelectField": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "key": {
+     "type": "string"
+    },
+    "fieldValue": {
+     "type": "string"
+    },
+    "field_value": {
+     "type": "string"
+    }
+   }
+  },
+  "LargeTextField": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "key": {
+     "type": "string"
+    },
+    "fieldValue": {
+     "type": "string"
+    },
+    "field_value": {
+     "type": "string"
+    }
+   }
+  },
+  "TextField": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "key": {
+     "type": "string"
+    },
+    "fieldValue": {
+     "type": "string"
+    },
+    "field_value": {
+     "type": "string"
+    }
+   }
+  },
+  "InboundDndSettingsSchema": {
+   "type": "object",
+   "properties": {
+    "all": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/InboundDndSettingSchema"
+      }
+     ]
+    }
+   }
+  },
+  "InboundDndSettingSchema": {
+   "type": "object",
+   "required": [
+    "status"
+   ],
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "active",
+      "inactive"
+     ]
+    },
+    "message": {
+     "type": "string"
+    }
+   }
+  },
+  "DndSettingsSchema": {
+   "type": "object",
+   "properties": {
+    "Call": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/DndSettingSchema"
+      }
+     ]
+    },
+    "Email": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/DndSettingSchema"
+      }
+     ]
+    },
+    "SMS": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/DndSettingSchema"
+      }
+     ]
+    },
+    "WhatsApp": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/DndSettingSchema"
+      }
+     ]
+    },
+    "GMB": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/DndSettingSchema"
+      }
+     ]
+    },
+    "FB": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/DndSettingSchema"
+      }
+     ]
+    }
+   }
+  },
+  "DndSettingSchema": {
+   "type": "object",
+   "required": [
+    "status"
+   ],
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "active",
+      "inactive",
+      "permanent"
+     ]
+    },
+    "message": {
+     "type": "string"
+    },
+    "code": {
+     "type": "string"
+    }
+   }
+  },
+  "UpdateContactDto": {
+   "type": "object",
+   "properties": {
+    "firstName": {
+     "type": "string"
+    },
+    "lastName": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "email": {
+     "type": "string"
+    },
+    "phone": {
+     "type": "string"
+    },
+    "address1": {
+     "type": "string"
+    },
+    "city": {
+     "type": "string"
+    },
+    "state": {
+     "type": "string"
+    },
+    "postalCode": {
+     "type": "string"
+    },
+    "website": {
+     "type": "string"
+    },
+    "timezone": {
+     "type": "string"
+    },
+    "dnd": {
+     "type": "boolean"
+    },
+    "dndSettings": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/DndSettingsSchema"
+      }
+     ]
+    },
+    "inboundDndSettings": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/InboundDndSettingsSchema"
+      }
+     ]
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "customFields": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TextField"
+       },
+       {
+        "$ref": "#/components/schemas/LargeTextField"
+       },
+       {
+        "$ref": "#/components/schemas/SingleSelectField"
+       },
+       {
+        "$ref": "#/components/schemas/RadioField"
+       },
+       {
+        "$ref": "#/components/schemas/NumericField"
+       },
+       {
+        "$ref": "#/components/schemas/MonetoryField"
+       },
+       {
+        "$ref": "#/components/schemas/CheckboxField"
+       },
+       {
+        "$ref": "#/components/schemas/MultiSelectField"
+       },
+       {
+        "$ref": "#/components/schemas/FileField"
+       }
+      ]
+     }
+    },
+    "source": {
+     "type": "string"
+    },
+    "dateOfBirth": {
+     "type": "string"
+    },
+    "gender": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    },
+    "country": {
+     "type": "string"
+    },
+    "assignedTo": {
+     "type": "string"
+    },
+    "additionalEmails": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/ContactsAdditionalEmailsPayloadDto"
+     }
+    },
+    "additionalPhones": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/ContactsAdditionalPhonesPayloadDto"
+     }
+    }
+   }
+  },
+  "ContactsAdditionalPhonesPayloadDto": {
+   "type": "object",
+   "required": [
+    "phone"
+   ],
+   "properties": {
+    "phone": {
+     "type": "string"
+    },
+    "phoneLabel": {
+     "type": "string",
+     "enum": [
+      "Home",
+      "Work",
+      "Mobile",
+      "Landline"
+     ]
+    }
+   }
+  },
+  "ContactsAdditionalEmailsPayloadDto": {
+   "type": "object",
+   "required": [
+    "email"
+   ],
+   "properties": {
+    "email": {
+     "type": "string"
+    }
+   }
+  },
+  "ProcessMessageBodyDto": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "type": "string",
+     "enum": [
+      "SMS",
+      "RCS",
+      "Email",
+      "WhatsApp",
+      "GMB",
+      "IG",
+      "FB",
+      "Custom",
+      "WebChat",
+      "Live_Chat",
+      "Call",
+      "IVR_Call",
+      "Campaign_Call",
+      "Campaign_VoiceMail",
+      "TIKTOK",
+      "ALL_IN_ONE_CHAT",
+      "FORM_SUBMISSION"
+     ]
+    },
+    "attachments": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "message": {
+     "type": "string"
+    },
+    "conversationId": {
+     "type": "string"
+    },
+    "contactId": {
+     "type": "string"
+    },
+    "conversationProviderId": {
+     "type": "string"
+    },
+    "html": {
+     "type": "string"
+    },
+    "subject": {
+     "type": "string"
+    },
+    "emailFrom": {
+     "type": "string"
+    },
+    "emailTo": {
+     "type": "string"
+    },
+    "emailCc": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "emailBcc": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "emailMessageId": {
+     "type": "string"
+    },
+    "altId": {
+     "type": "string"
+    },
+    "direction": {
+     "type": "string",
+     "enum": [
+      "inbound",
+      "outbound"
+     ]
+    },
+    "date": {
+     "type": "string"
+    },
+    "call": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/CallDataDTO"
+      }
+     ]
+    }
+   }
+  },
+  "CallDataDTO": {
+   "type": "object",
+   "properties": {
+    "to": {
+     "type": "string"
+    },
+    "from": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "pending",
+      "initiated",
+      "ringing",
+      "in-progress",
+      "completed",
+      "answered",
+      "busy",
+      "no-answer",
+      "failed",
+      "canceled",
+      "voicemail"
+     ]
+    }
+   }
+  },
+  "SendMessageBodyDto": {
+   "type": "object",
+   "required": [
+    "type",
+    "contactId"
+   ],
+   "properties": {
+    "type": {
+     "type": "string",
+     "enum": [
+      "SMS",
+      "RCS",
+      "Email",
+      "WhatsApp",
+      "IG",
+      "FB",
+      "Custom",
+      "Live_Chat",
+      "TIKTOK"
+     ]
+    },
+    "contactId": {
+     "type": "string"
+    },
+    "appointmentId": {
+     "type": "string"
+    },
+    "attachments": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "emailFrom": {
+     "type": "string"
+    },
+    "emailCc": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "emailBcc": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "html": {
+     "type": "string"
+    },
+    "message": {
+     "type": "string"
+    },
+    "subject": {
+     "type": "string"
+    },
+    "replyMessageId": {
+     "type": "string"
+    },
+    "templateId": {
+     "type": "string"
+    },
+    "threadId": {
+     "type": "string"
+    },
+    "scheduledTimestamp": {
+     "type": "number",
+     "minimum": 0
+    },
+    "conversationProviderId": {
+     "type": "string"
+    },
+    "emailTo": {
+     "type": "string"
+    },
+    "emailReplyMode": {
+     "type": "string",
+     "enum": [
+      "reply",
+      "reply_all"
+     ]
+    },
+    "fromNumber": {
+     "type": "string"
+    },
+    "toNumber": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "delivered",
+      "failed",
+      "pending",
+      "read"
+     ]
+    },
+    "mentions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "userId": {
+     "type": "string"
+    },
+    "subType": {
+     "type": "string"
+    },
+    "opportunityId": {
+     "type": "string"
+    },
+    "autoMarkAsRead": {
+     "type": "boolean"
+    },
+    "customSubtypeId": {
+     "type": "string"
+    },
+    "whatsapp": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/WhatsappPayloadDto"
+      }
+     ]
+    },
+    "followId": {
+     "type": "string"
+    },
+    "forward": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/ForwardConfigDto"
+      }
+     ]
+    }
+   }
+  },
+  "ForwardConfigDto": {
+   "type": "object",
+   "required": [
+    "isForwarded"
+   ],
+   "properties": {
+    "isForwarded": {
+     "type": "boolean"
+    },
+    "forwardWholeThread": {
+     "type": "boolean"
+    },
+    "messageId": {
+     "type": "string"
+    },
+    "emailMessageId": {
+     "type": "string"
+    },
+    "sourceContactId": {
+     "type": "string"
+    },
+    "sourceConversationId": {
+     "type": "string"
+    },
+    "toEmail": {
+     "type": "string"
+    },
+    "recipientContactId": {
+     "type": "string"
+    },
+    "recipientConversationId": {
+     "type": "string"
+    }
+   }
+  },
+  "WhatsappPayloadDto": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "type": "string",
+     "enum": [
+      "media"
+     ]
+    },
+    "media": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/WhatsAppAttachment"
+      }
+     ]
+    }
+   }
+  },
+  "WhatsAppAttachment": {
+   "type": "object",
+   "required": [
+    "name",
+    "type",
+    "url"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "image",
+      "video",
+      "audio",
+      "document"
+     ]
+    },
+    "url": {
+     "type": "string"
+    }
+   }
+  },
+  "AppointmentEditSchema": {
+   "type": "object",
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "meetingLocationType": {
+     "type": "string",
+     "enum": [
+      "custom",
+      "zoom",
+      "gmeet",
+      "phone",
+      "address",
+      "ms_teams",
+      "google"
+     ]
+    },
+    "meetingLocationId": {
+     "type": "string"
+    },
+    "overrideLocationConfig": {
+     "type": "boolean"
+    },
+    "appointmentStatus": {
+     "type": "string",
+     "enum": [
+      "new",
+      "confirmed",
+      "cancelled",
+      "showed",
+      "noshow",
+      "invalid",
+      "completed",
+      "active"
+     ]
+    },
+    "assignedUserId": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "address": {
+     "type": "string"
+    },
+    "ignoreDateRange": {
+     "type": "boolean"
+    },
+    "toNotify": {
+     "type": "boolean"
+    },
+    "ignoreFreeSlotValidation": {
+     "type": "boolean"
+    },
+    "rrule": {
+     "type": "string"
+    },
+    "calendarId": {
+     "type": "string"
+    },
+    "startTime": {
+     "type": "string"
+    },
+    "endTime": {
+     "type": "string"
+    }
+   }
+  },
+  "AppointmentCreateSchema": {
+   "type": "object",
+   "required": [
+    "calendarId",
+    "locationId",
+    "contactId",
+    "startTime"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "meetingLocationType": {
+     "type": "string",
+     "enum": [
+      "custom",
+      "zoom",
+      "gmeet",
+      "phone",
+      "address",
+      "ms_teams",
+      "google"
+     ]
+    },
+    "meetingLocationId": {
+     "type": "string"
+    },
+    "overrideLocationConfig": {
+     "type": "boolean"
+    },
+    "appointmentStatus": {
+     "type": "string",
+     "enum": [
+      "new",
+      "confirmed",
+      "cancelled",
+      "showed",
+      "noshow",
+      "invalid",
+      "completed",
+      "active"
+     ]
+    },
+    "assignedUserId": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "address": {
+     "type": "string"
+    },
+    "ignoreDateRange": {
+     "type": "boolean"
+    },
+    "toNotify": {
+     "type": "boolean"
+    },
+    "ignoreFreeSlotValidation": {
+     "type": "boolean"
+    },
+    "rrule": {
+     "type": "string"
+    },
+    "calendarId": {
+     "type": "string"
+    },
+    "locationId": {
+     "type": "string"
+    },
+    "contactId": {
+     "type": "string"
+    },
+    "startTime": {
+     "type": "string"
+    },
+    "endTime": {
+     "type": "string"
+    }
+   }
+  },
+  "CalendarCreateDTO": {
+   "type": "object",
+   "required": [
+    "locationId",
+    "name"
+   ],
+   "properties": {
+    "isActive": {
+     "type": "boolean"
+    },
+    "notifications": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/CalendarNotification"
+     }
+    },
+    "locationId": {
+     "type": "string"
+    },
+    "groupId": {
+     "type": "string"
+    },
+    "teamMembers": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/TeamMember"
+     }
+    },
+    "eventType": {
+     "type": "string",
+     "enum": [
+      "RoundRobin_OptimizeForAvailability",
+      "RoundRobin_OptimizeForEqualDistribution"
+     ]
+    },
+    "name": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "slug": {
+     "type": "string"
+    },
+    "widgetSlug": {
+     "type": "string"
+    },
+    "calendarType": {
+     "type": "string",
+     "enum": [
+      "round_robin",
+      "event",
+      "class_booking",
+      "collective",
+      "service_booking",
+      "personal"
+     ]
+    },
+    "widgetType": {
+     "type": "string",
+     "enum": [
+      "default",
+      "classic"
+     ]
+    },
+    "eventTitle": {
+     "type": "string"
+    },
+    "eventColor": {
+     "type": "string"
+    },
+    "meetingLocation": {
+     "type": "string"
+    },
+    "locationConfigurations": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/LocationConfiguration"
+     }
+    },
+    "slotDuration": {
+     "type": "number",
+     "minimum": 1
+    },
+    "slotDurationUnit": {
+     "type": "string",
+     "enum": [
+      "mins",
+      "hours"
+     ]
+    },
+    "slotInterval": {
+     "type": "number",
+     "minimum": 1
+    },
+    "slotIntervalUnit": {
+     "type": "string",
+     "enum": [
+      "mins",
+      "hours"
+     ]
+    },
+    "slotBuffer": {
+     "type": "number"
+    },
+    "slotBufferUnit": {
+     "type": "string",
+     "enum": [
+      "mins",
+      "hours"
+     ]
+    },
+    "preBuffer": {
+     "type": "number"
+    },
+    "preBufferUnit": {
+     "type": "string",
+     "enum": [
+      "mins",
+      "hours"
+     ]
+    },
+    "appoinmentPerSlot": {
+     "type": "number"
+    },
+    "appoinmentPerDay": {
+     "type": "number"
+    },
+    "allowBookingAfter": {
+     "type": "number"
+    },
+    "allowBookingAfterUnit": {
+     "type": "string",
+     "enum": [
+      "hours",
+      "days",
+      "weeks",
+      "months",
+      "mins"
+     ]
+    },
+    "allowBookingFor": {
+     "type": "number"
+    },
+    "allowBookingForUnit": {
+     "type": "string",
+     "enum": [
+      "days",
+      "weeks",
+      "months"
+     ]
+    },
+    "openHours": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/OpenHour"
+     }
+    },
+    "enableRecurring": {
+     "type": "boolean"
+    },
+    "recurring": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/Recurring"
+      }
+     ]
+    },
+    "formId": {
+     "type": "string"
+    },
+    "stickyContact": {
+     "type": "boolean"
+    },
+    "isLivePaymentMode": {
+     "type": "boolean"
+    },
+    "autoConfirm": {
+     "type": "boolean"
+    },
+    "shouldSendAlertEmailsToAssignedMember": {
+     "type": "boolean"
+    },
+    "alertEmail": {
+     "type": "string"
+    },
+    "googleInvitationEmails": {
+     "type": "boolean"
+    },
+    "allowReschedule": {
+     "type": "boolean"
+    },
+    "allowCancellation": {
+     "type": "boolean"
+    },
+    "shouldAssignContactToTeamMember": {
+     "type": "boolean"
+    },
+    "shouldSkipAssigningContactForExisting": {
+     "type": "boolean"
+    },
+    "notes": {
+     "type": "string"
+    },
+    "pixelId": {
+     "type": "string"
+    },
+    "formSubmitType": {
+     "type": "string",
+     "enum": [
+      "RedirectURL",
+      "ThankYouMessage"
+     ]
+    },
+    "formSubmitRedirectURL": {
+     "type": "string"
+    },
+    "formSubmitThanksMessage": {
+     "type": "string"
+    },
+    "availabilityType": {
+     "type": "number",
+     "enum": [
+      0,
+      1
+     ]
+    },
+    "availabilities": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/Availability"
+     }
+    },
+    "guestType": {
+     "type": "string",
+     "enum": [
+      "count_only",
+      "collect_detail"
+     ]
+    },
+    "consentLabel": {
+     "type": "string"
+    },
+    "calendarCoverImage": {
+     "type": "string"
+    },
+    "lookBusyConfig": {
+     "allOf": [
+      {
+       "$ref": "#/components/schemas/LookBusyConfiguration"
+      }
+     ]
+    },
+    "appointmentPerSlot": {
+     "type": "number"
+    },
+    "appointmentPerDay": {
+     "type": "number"
+    }
+   }
+  },
+  "LookBusyConfiguration": {
+   "type": "object",
+   "required": [
+    "enabled",
+    "lookBusyPercentage"
+   ],
+   "properties": {
+    "enabled": {
+     "type": "boolean"
+    },
+    "lookBusyPercentage": {
+     "type": "number"
+    },
+    "LookBusyPercentage": {
+     "type": "number"
+    }
+   }
+  },
+  "Availability": {
+   "type": "object",
+   "required": [
+    "date",
+    "hours"
+   ],
+   "properties": {
+    "date": {
+     "type": "string"
+    },
+    "hours": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/Hour"
+     }
+    },
+    "deleted": {
+     "type": "boolean"
+    }
+   }
+  },
+  "Hour": {
+   "type": "object",
+   "required": [
+    "openHour",
+    "openMinute",
+    "closeHour",
+    "closeMinute"
+   ],
+   "properties": {
+    "openHour": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 23
+    },
+    "openMinute": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 60
+    },
+    "closeHour": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 23
+    },
+    "closeMinute": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 60
+    }
+   }
+  },
+  "Recurring": {
+   "type": "object",
+   "properties": {
+    "freq": {
+     "type": "string",
+     "enum": [
+      "DAILY",
+      "WEEKLY",
+      "MONTHLY"
+     ]
+    },
+    "count": {
+     "type": "number",
+     "maximum": 24
+    },
+    "bookingOption": {
+     "type": "string",
+     "enum": [
+      "skip",
+      "continue",
+      "book_next"
+     ]
+    },
+    "bookingOverlapDefaultStatus": {
+     "type": "string",
+     "enum": [
+      "confirmed",
+      "new"
+     ]
+    }
+   }
+  },
+  "OpenHour": {
+   "type": "object",
+   "required": [
+    "daysOfTheWeek",
+    "hours"
+   ],
+   "properties": {
+    "daysOfTheWeek": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 6
+     }
+    },
+    "hours": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/Hour"
+     }
+    }
+   }
+  },
+  "LocationConfiguration": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "type": "string",
+     "enum": [
+      "custom",
+      "zoom_conference",
+      "google_conference",
+      "inbound_call",
+      "outbound_call",
+      "physical",
+      "booker",
+      "ms_teams_conference"
+     ]
+    },
+    "location": {
+     "type": "string"
+    }
+   }
+  },
+  "TeamMember": {
+   "type": "object",
+   "required": [
+    "userId"
+   ],
+   "properties": {
+    "userId": {
+     "type": "string"
+    },
+    "priority": {
+     "type": "number",
+     "enum": [
+      0,
+      0.5,
+      1
+     ]
+    },
+    "meetingLocationType": {
+     "type": "string",
+     "enum": [
+      "custom",
+      "zoom",
+      "gmeet",
+      "phone",
+      "address",
+      "teams",
+      "booker"
+     ]
+    },
+    "meetingLocation": {
+     "type": "string"
+    },
+    "isPrimary": {
+     "type": "boolean"
+    },
+    "locationConfigurations": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/LocationConfiguration"
+     }
+    }
+   }
+  },
+  "CalendarNotification": {
+   "type": "object",
+   "required": [
+    "shouldSendToContact",
+    "shouldSendToGuest",
+    "shouldSendToUser",
+    "shouldSendToSelectedUsers",
+    "selectedUsers"
+   ],
+   "properties": {
+    "type": {
+     "type": "string",
+     "enum": [
+      "email"
+     ]
+    },
+    "shouldSendToContact": {
+     "type": "boolean"
+    },
+    "shouldSendToGuest": {
+     "type": "boolean"
+    },
+    "shouldSendToUser": {
+     "type": "boolean"
+    },
+    "shouldSendToSelectedUsers": {
+     "type": "boolean"
+    },
+    "selectedUsers": {
+     "type": "string"
+    }
+   }
+  },
+  "CreatePipelineDto": {
+   "type": "object",
+   "required": [
+    "name",
+    "stages",
+    "locationId"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "stages": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/IStage"
+     }
+    },
+    "showInFunnel": {
+     "type": "boolean"
+    },
+    "showInPieChart": {
+     "type": "boolean"
+    },
+    "useOpportunityProbability": {
+     "type": "boolean"
+    },
+    "locationId": {
+     "type": "string"
+    },
+    "colorRenderMode": {
+     "type": "string",
+     "enum": [
+      "dot",
+      "bg-tint",
+      "none"
+     ]
+    }
+   }
+  },
+  "IStage": {
+   "type": "object",
+   "required": [
+    "name",
+    "position"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "position": {
+     "type": "number"
+    },
+    "stageWinProbability": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "showInFunnel": {
+     "type": "boolean"
+    },
+    "showInPieChart": {
+     "type": "boolean"
+    },
+    "color": {
+     "type": "string"
+    }
+   }
+  },
+  "CreateDto": {
+   "type": "object",
+   "required": [
+    "pipelineId",
+    "locationId",
+    "name",
+    "status"
+   ],
+   "properties": {
+    "pipelineId": {
+     "type": "string"
+    },
+    "locationId": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "pipelineStageId": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "open",
+      "won",
+      "lost",
+      "abandoned"
+     ]
+    },
+    "contactId": {
+     "type": "string"
+    },
+    "monetaryValue": {
+     "type": "number",
+     "minimum": 0
+    },
+    "forecastExpectedCloseDate": {
+     "type": "string"
+    },
+    "forecastProbability": {
+     "type": "number"
+    },
+    "assignedTo": {
+     "type": "string"
+    },
+    "customFields": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/customFieldsInputStringSchema"
+       },
+       {
+        "$ref": "#/components/schemas/customFieldsInputArraySchema"
+       },
+       {
+        "$ref": "#/components/schemas/customFieldsInputObjectSchema"
+       }
+      ]
+     }
+    },
+    "lostReasonId": {
+     "type": "string"
+    }
+   }
+  },
+  "UpdateOpportunityDto": {
+   "type": "object",
+   "properties": {
+    "pipelineId": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "pipelineStageId": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "open",
+      "won",
+      "lost",
+      "abandoned"
+     ]
+    },
+    "monetaryValue": {
+     "type": "number",
+     "minimum": 0
+    },
+    "forecastExpectedCloseDate": {
+     "type": "string"
+    },
+    "forecastProbability": {
+     "type": "number"
+    },
+    "assignedTo": {
+     "type": "string"
+    },
+    "lostReasonId": {
+     "type": "string"
+    },
+    "customFields": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/customFieldsInputStringSchema"
+       },
+       {
+        "$ref": "#/components/schemas/customFieldsInputArraySchema"
+       },
+       {
+        "$ref": "#/components/schemas/customFieldsInputObjectSchema"
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

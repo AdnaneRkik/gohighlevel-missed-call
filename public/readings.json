@@ -1,0 +1,201 @@
+{
+ "model": "@cf/google/gemma-4-26b-a4b-it",
+ "date": "2026-12-31",
+ "readings": {
+  "The living room and the hallway": {
+   "work": "interior",
+   "town": null,
+   "choice": null,
+   "prefer": {
+    "weekday": null,
+    "part": null,
+    "hour": null
+   },
+   "wants": "book",
+   "upset": false,
+   "question": null
+  },
+  "How much for two bedrooms?": {
+   "work": "interior",
+   "town": null,
+   "choice": null,
+   "prefer": {
+    "weekday": null,
+    "part": null,
+    "hour": null
+   },
+   "wants": "price",
+   "upset": false,
+   "question": null
+  },
+  "The whole outside, in Cobbet": {
+   "work": "exterior",
+   "town": "Cobbet",
+   "choice": null,
+   "prefer": {
+    "weekday": null,
+    "part": null,
+    "hour": null
+   },
+   "wants": "book",
+   "upset": false,
+   "question": null
+  },
+  "Ellery Falls": {
+   "work": null,
+   "town": "Ellery Falls",
+   "choice": null,
+   "prefer": {
+    "weekday": null,
+    "part": null,
+    "hour": null
+   },
+   "wants": "other",
+   "upset": false,
+   "question": null
+  },
+  "We live in Brackenford": {
+   "work": null,
+   "town": "Brackenford",
+   "choice": null,
+   "prefer": {
+    "weekday": null,
+    "part": null,
+    "hour": null
+   },
+   "wants": "other",
+   "upset": false,
+   "question": null
+  },
+  "The second one": {
+   "work": null,
+   "town": null,
+   "choice": 2,
+   "prefer": {
+    "weekday": "wednesday",
+    "part": "morning",
+    "hour": 9
+   },
+   "wants": "book",
+   "upset": false,
+   "question": null
+  },
+  "Friday afternoon would be better": {
+   "work": null,
+   "town": null,
+   "choice": null,
+   "prefer": {
+    "weekday": "friday",
+    "part": "afternoon",
+    "hour": null
+   },
+   "wants": "book",
+   "upset": false,
+   "question": null
+  },
+  "We found someone else": {
+   "work": null,
+   "town": null,
+   "choice": null,
+   "prefer": {
+    "weekday": null,
+    "part": null,
+    "hour": null
+   },
+   "wants": "cancel",
+   "upset": false,
+   "question": null
+  },
+  "I called three times and nobody ever answers!": {
+   "work": null,
+   "town": null,
+   "choice": null,
+   "prefer": {
+    "weekday": null,
+    "part": null,
+    "hour": null
+   },
+   "wants": "person",
+   "upset": true,
+   "question": null
+  },
+  "Can we move it to another day?": {
+   "work": null,
+   "town": null,
+   "choice": null,
+   "prefer": {
+    "weekday": null,
+    "part": null,
+    "hour": null
+   },
+   "wants": "change",
+   "upset": false,
+   "question": null
+  },
+  "I have to cancel, sorry": {
+   "work": null,
+   "town": null,
+   "choice": null,
+   "prefer": {
+    "weekday": null,
+    "part": null,
+    "hour": null
+   },
+   "wants": "cancel",
+   "upset": false,
+   "question": null
+  },
+  "Are you insured?": {
+   "work": null,
+   "town": null,
+   "choice": null,
+   "prefer": {
+    "weekday": null,
+    "part": null,
+    "hour": null
+   },
+   "wants": "other",
+   "upset": false,
+   "question": "Are you insured?"
+  },
+  "ok thanks": {
+   "work": null,
+   "town": null,
+   "choice": null,
+   "prefer": {
+    "weekday": null,
+    "part": null,
+    "hour": null
+   },
+   "wants": "thanks",
+   "upset": false,
+   "question": null
+  },
+  "My second house is in Tarnwick": {
+   "work": null,
+   "town": "Tarnwick",
+   "choice": null,
+   "prefer": {
+    "weekday": null,
+    "part": null,
+    "hour": null
+   },
+   "wants": "other",
+   "upset": false,
+   "question": null
+  },
+  "Can I have a new time after all?": {
+   "work": null,
+   "town": null,
+   "choice": null,
+   "prefer": {
+    "weekday": null,
+    "part": null,
+    "hour": null
+   },
+   "wants": "book",
+   "upset": false,
+   "question": null
+  }
+ }
+}

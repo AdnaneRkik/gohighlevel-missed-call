@@ -1,0 +1,8 @@
+{
+  "name": "gohighlevel-missed-call",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/page.mjs && node --test test/desk.test.mjs test/messy.test.mjs test/server.test.mjs test/stop.test.mjs"
+  }
+}
