@@ -1,5 +1,5 @@
 import { business } from './lib/business.js';
-import { createDesk, isStop, memoryStore, slotText } from './lib/desk.js';
+import { createDesk, isStop, looksLikeAddress, memoryStore, slotText } from './lib/desk.js';
 import { highLevel } from './lib/highlevel.js';
 import { pickNumber } from './lib/read.js';
 import { createOffice, officeFetch } from './lib/office.js';
@@ -21,7 +21,7 @@ const words = (r) => [r.work && { interior: 'inside', exterior: 'outside', both:
 const live = new Map();
 async function prepare(text) {
   const st = (await store.get(ME)) ?? { stage: 'new' }, offered = (st.offered ?? []).map(slotText);
-  if (['person', 'stopped'].includes(st.stage) || recorded?.readings[text] || pickNumber(text, offered) || isStop(text) || (st.maybeTown && /^\s*(yes|yeah|yep|no|nope)\W*$/i.test(text))) return true;
+  if (['person', 'stopped'].includes(st.stage) || recorded?.readings[text] || pickNumber(text, offered) || isStop(text) || (st.askAddress && looksLikeAddress(text)) || (st.maybeTown && /^\s*(yes|yeah|yep|no|nope)\W*$/i.test(text))) return true;
   $('hint').textContent = 'Reading…';
   const a = await fetch('/api/missed-call', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, offered, stage: st.stage }) }).catch(() => null), d = await a?.json().catch(() => null);
   if (!a?.ok || !d?.reading) { $('hint').textContent = d?.error ?? 'Free typing does not work at the moment. The suggested messages still do.'; return false; }
@@ -35,9 +35,9 @@ async function read(text, { offered }) {
   log('AI read:', `${words(r)} (${from})`); return r;
 }
 function reset() {
-  store = memoryStore(); office = createOffice({ now: () => Date.now(), contacts: [{ id: ME, contactName: 'Ada Pell', phone: '+1 555 0100' }], slots: slots() });
-  desk = createDesk({ api: highLevel({ token: 'demo', locationId: 'loc', fetch: officeFetch(office) }), store, read, log: (_, what) => log('Result:', `${what}.`) });
-  $('log').replaceChildren(); $('hint').textContent = ''; return draw();
+  store = memoryStore(); office = createOffice({ now: () => Date.now(), contacts: [{ id: ME, phone: '+1 555 0100' }], slots: slots() });
+  desk = createDesk({ api: highLevel({ token: 'sample', locationId: 'loc', fetch: officeFetch(office) }), store, read, log: (_, what) => log('Result:', `${what}.`) });
+  $('log').replaceChildren(); $('hint').textContent = ''; return act(() => office.missedCall(ME)); // the page starts after the missed call, so there is something to answer
 }
 async function draw() {
   const st = (await store.get(ME)) ?? { stage: 'new' }, chat = $('chat');
@@ -46,9 +46,8 @@ async function draw() {
   chat.scrollTop = chat.scrollHeight;
   const deal = office.deals[0], visit = office.appointments.find((a) => a.contactId === ME && a.appointmentStatus !== 'cancelled'), me = office.people.get(ME);
   $('lane').replaceChildren(...Object.values(business.stages).map((s) => el('div', s, deal?.pipelineStageId === s ? 'on' : '')));
-  $('card').replaceChildren(...[['Contact', me.contactName], ['Visit', visit ? slotText(visit.startTime) : 'none'], ['Tags', [...me.tags, me.dnd && 'do not disturb'].filter(Boolean).join(', ') || 'none'], ['Task', office.tasks.at(-1) ? `${office.tasks.at(-1).title}: ${office.tasks.at(-1).body}` : 'none'], ['Notes', office.notes.map((n) => n.body).join(' ') || 'none']].flatMap(([k, v]) => [el('dt', k), el('dd', v)]));
-  const moment = st.stage === 'new' ? null : st.stage === 'talking' ? (st.work ? 'town' : 'work') : { offer: 'offer', moving: 'offer', booked: 'booked', closed: st.town ? 'again' : 'after', cancelled: 'again' }[st.stage], pick = $('pick'); pick.replaceChildren();
-  if (st.stage === 'new') { const b = el('button', 'Call, and nobody picks up', 'btn btn--main'); b.type = 'button'; b.onclick = () => act(() => office.missedCall(ME)); pick.append(b); }
+  $('card').replaceChildren(...[['Contact', me.contactName ?? me.phone], ['Visit', visit ? slotText(visit.startTime) : 'none'], ['Tags', [...me.tags, me.dnd && 'do not disturb'].filter(Boolean).join(', ') || 'none'], ['Task', office.tasks.at(-1) ? `${office.tasks.at(-1).title}: ${office.tasks.at(-1).body}` : 'none'], ['Notes', office.notes.map((n) => n.body).join(' ') || 'none']].flatMap(([k, v]) => [el('dt', k), el('dd', v)]));
+  const moment = st.stage === 'new' ? null : st.stage === 'talking' ? (st.work ? 'town' : 'work') : { offer: 'offer', moving: 'offer', booked: st.askAddress ? 'address' : 'booked', closed: st.town ? 'again' : 'after', cancelled: 'again' }[st.stage], pick = $('pick'); pick.replaceChildren();
   for (const text of (suggestions?.[moment] ?? []).filter((t) => !((recorded?.readings[t]?.choice ?? 0) > (st.offered?.length ?? 0)))) { const b = el('button', text, 'btn'); b.type = 'button'; b.onclick = () => say(text); pick.append(b); }
   if (st.stage === 'person') pick.append(el('span', 'A colleague has this conversation now. The assistant stays quiet.', 'muted'));
   if (st.stage === 'stopped') pick.append(el('span', 'You asked for no more texts, so none will come.', 'muted'));

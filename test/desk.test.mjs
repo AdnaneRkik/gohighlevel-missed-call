@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pickSlots, slotText } from '../lib/desk.mjs';
+import { looksLikeAddress, pickSlots, slotText } from '../lib/desk.mjs';
 import { check } from '../lib/read.mjs';
 import { SLOTS, stage, world } from './world.mjs';
 
@@ -31,7 +31,7 @@ test('a colleague who answers while the AI reads is not talked over', async () =
   let w; w = world({}, { ask: async () => { w.colleague('c1', 'Tom here'); return '{"work":"interior"}'; } }); await w.says('Kitchen'); assert.equal(w.said().length, 0);
 });
 test('STOP: silence, now and later', async () => { const w = world(A); await w.says('Outside'); const n = w.said().length; await w.says('Stop.'); assert.equal(w.people.get('c1').dnd, true); await w.says('Tarnwick'); assert.equal(w.said().length, n); });
-test('a request to stop that only AI sees ("leave me alone"): the desk is quiet, and a person looks before anything is blocked', async () => { const w = world({ 'leave me alone': { wants: 'stop' } }); await w.says('leave me alone'); assert.equal(w.said().length, 0); assert.match(w.tasks[0].body, /no more messages/); await w.says('Hello?'); assert.equal(w.said().length, 0); assert.equal(w.people.get('c1').dnd, false); });
+test('a request to stop that only AI sees ("I have had enough of this"): the desk is quiet, and a person looks before anything is blocked', async () => { const w = world({ 'I have had enough of this': { wants: 'stop' } }); await w.says('I have had enough of this'); assert.equal(w.said().length, 0); assert.match(w.tasks[0].body, /no more messages/); await w.says('Hello?'); assert.equal(w.said().length, 0); assert.equal(w.people.get('c1').dnd, false); });
 test('a contact on do not disturb gets nothing', async () => { const w = world(A, { contact: { dnd: true } }); w.missedCall('c1'); await w.desk.handle('c1'); assert.equal(w.said().length, 0); });
 test('the time was taken in the meantime', async () => {
   const w = world(A); await w.says('The kitchen, in Dunmoor'); w.appointments.push({ id: 'z', startTime: SLOTS[0], appointmentStatus: 'confirmed' });
@@ -60,7 +60,7 @@ test('not understood twice goes to a person', async () => { const w = world({ hm
 test('the AI is down or answers nonsense: a person gets the message', async () => { for (const ask of [async () => { throw new Error('down'); }, async () => 'Sure! Here you go', async () => '']) { const w = world({}, { ask }); assert.match(await w.says('Hello'), /colleague/); assert.match(w.tasks[0].body, /Hello/); } });
 test('booked: change, then cancel', async () => {
   const w = world({ ...A, 'Can we move it?': { wants: 'change' }, 'Please cancel': { wants: 'cancel' } }); await w.says('The kitchen, in Dunmoor'); await w.says('1');
-  await w.says('Can we move it?'); assert.match(await w.says('3'), /now Thursday/); assert.equal(w.appointments.length, 1); assert.match(await w.says('Please cancel'), /cancelled/); assert.equal(w.appointments[0].appointmentStatus, 'cancelled');
+  await w.says('Can we move it?'); assert.match(await w.says('3'), /now Friday/); assert.equal(w.appointments.length, 1); assert.match(await w.says('Please cancel'), /cancelled/); assert.equal(w.appointments[0].appointmentStatus, 'cancelled');
 });
 test('changing and then cancelling in the middle', async () => { const w = world({ ...A, move: { wants: 'change' }, cancel: { wants: 'cancel' } }); await w.says('The kitchen, in Dunmoor'); await w.says('1'); await w.says('move'); assert.match(await w.says('cancel it'.slice(0, 6)), /cancelled/); });
 test('a returning customer with an old deal still gets an answer, and the old deal stays', async () => { const w = world(A); w.deals.push({ id: 'old', contactId: 'c1', status: 'won' }); assert.match(await w.says('Outside'), /Which town/); assert.equal(w.deals.length, 1); assert.equal(w.deals[0].status, 'won'); assert.match(w.logs.join(), /deal not saved/); });
@@ -93,4 +93,27 @@ test('a question about a free time gets times, and no colleague is asked', async
   const w = world({ ...A, [q]: { wants: 'book', part: 'afternoon', question: q }, [both]: { wants: 'book', weekday: 'friday', question: 'Are you insured?' } });
   await w.says('Outside'); await w.says('Tarnwick'); const answer = await w.says(q); assert.match(answer, /^Sure, these are free/); assert.equal(w.tasks.length, 0);
   assert.match(await w.says(both), /a colleague will answer/); assert.equal(w.tasks.length, 1);
+});
+test('after booking it asks for the street address and the name, and writes the answer down word for word', async () => {
+  const w = world({ ...A, '12 Orchard Lane, Ada Pell': { wants: 'other' } }, { contact: { contactName: undefined, phone: '+1 555 0100' } }); await w.says('The kitchen, in Dunmoor'); assert.match(await w.says('1'), /street address, and what name/);
+  assert.match(await w.says('12 Orchard Lane, Ada Pell'), /written that down\. See you Tuesday, January 5 at 9:00 AM/); assert.match(w.notes.at(-1).body, /12 Orchard Lane, Ada Pell/); assert.equal(w.tasks.length, 0);
+});
+test('after booking, "we found someone for 900 dollars" cancels the visit and is not written down as the address', async () => {
+  const no = 'We found someone for 900 dollars, no need to come', w = world({ ...A, [no]: { wants: 'cancel' } }); await w.says('The kitchen, in Dunmoor'); await w.says('1'); const n = w.notes.length;
+  assert.doesNotMatch(await w.says(no), /written that down/); assert.equal(w.notes.length, n); assert.equal((await w.store.get('c1')).stage, 'cancelled');
+});
+test('a visit without an address: asked once more, then the team gets one task and the customer no text', async () => {
+  const w = world({ ...A, ok: { wants: 'thanks' } }); await w.says('The kitchen, in Dunmoor'); await w.says('1'); assert.match(await w.says('ok'), /street address/); const n = w.said().length; await w.says('ok'); assert.equal(w.said().length, n);
+  w.later(4); await w.desk.nudge(); await w.desk.nudge(); assert.equal(w.said().length, n); assert.equal(w.tasks.filter((t) => t.title === 'Get the address').length, 1);
+});
+test('a wish to move the visit is not taken for an address', async () => {
+  for (const t of ['Can we do Friday at 11 instead?', '9 am is too early', 'We are 2 people', 'move it to 11 please', 'Do you know 12 Oak Lane?']) assert.equal(looksLikeAddress(t), false, t);
+  for (const t of ['12 Orchard Lane, Ada Pell', '4b Pike Road', "It's 210 N. Main St, name is Sam"]) assert.equal(looksLikeAddress(t), true, t);
+});
+test('moving without a day offers other days', async () => {
+  const w = world({ ...A, 'another day?': { wants: 'change' } }); await w.says('The kitchen, in Dunmoor'); await w.says('1'); assert.doesNotMatch(await w.says('another day?'), /January 5 /);
+});
+test('a customer the team wrote to before gets a call back, not the questions for new customers', async () => {
+  const w = world(A); w.colleague('c1', 'We start on your house on Monday'); await w.desk.handle('c1'); w.later(24 * 16); w.missedCall('c1'); await w.desk.handle('c1');
+  assert.match(w.said().at(-1), /A colleague will call you back/); assert.doesNotMatch(w.said().at(-1), /inside or outside/); assert.equal(w.tasks.length, 1);
 });

@@ -10,7 +10,7 @@ export const business = {
 };
 const works = { interior: 'the inside', exterior: 'the outside', both: 'inside and outside' };
 export const say = {
-  intro: () => `Hi, this is the assistant of ${business.name}.`,
+  intro: () => `Hi, this is the automated assistant of ${business.name}.`,
   greet: () => 'Sorry we missed your call! What would you like painted, inside or outside?',
   work: () => 'What would you like painted, inside or outside?',
   town: () => 'Which town is the house in?',
@@ -23,6 +23,9 @@ export const say = {
   noSuchTime: (slots) => `I have nothing free then. The nearest times are:\n${slots.map((s, i) => `${i + 1}) ${s}`).join('\n')}`,
   taken: (slots) => `Sorry, that time was just taken. These are free:\n${slots.map((s, i) => `${i + 1}) ${s}`).join('\n')}`,
   booked: (slot) => `You're booked: ${slot}. If something changes, just write to me here.`,
+  address: (named) => (named ? 'What is the street address?' : 'What is the street address, and what name should we put down?'),
+  thanksAddress: (slot) => `Thank you, I have written that down. See you ${slot}.`,
+  known: () => 'Sorry we missed your call! A colleague will call you back.',
   moved: (slot) => `Done, your visit is now ${slot}.`,
   cancelled: () => 'Your visit is cancelled. Write to me any time if you want a new one.',
   // The town comes from the customer. Only something that looks like a name is repeated.

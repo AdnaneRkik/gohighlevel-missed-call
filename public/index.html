@@ -15,7 +15,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="demo.css?v=3" />
+  <link rel="stylesheet" href="demo.css?v=4" />
   <style>
     .q { font: 600 1.25rem/1.35 var(--head); margin: 0 0 10px; } figure { margin: 0; } figure + figure { margin-top: 20px; } .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; } figcaption { color: var(--ink-faint); font-size: .9rem; margin-top: 8px; } .plain b { font-weight: 700; }
     .stage { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 24px; align-items: start; } @media (max-width: 860px) { .stage { grid-template-columns: minmax(0, 1fr); } }
@@ -32,12 +32,12 @@
     <span class="tag">Example company, sample data</span>
     <h1>Missed Call Desk</h1>
     <p class="q">You miss a call while you work. The caller still gets a visit booked.</p>
-    <p class="lead">A painter is on a ladder and cannot pick up. Seconds later the caller gets a text, answers two questions and picks a time. GoHighLevel shows the visit, the deal and the notes, and a colleague can step in at any moment.</p>
-    <dl class="facts"><div><dt>Built with</dt><dd>GoHighLevel API, JavaScript, Cloudflare Workers AI</dd></div><div><dt>Useful when</dt><dd>You lose jobs because nobody can pick up</dd></div><div><dt>Test result</dt><dd id="result">26 of 30 new messages read right in every detail, 88 automatic tests pass</dd></div></dl>
+    <p class="lead">A painter is on a ladder and cannot pick up. Seconds later the caller gets a text, answers two questions, picks a time and sends the address. GoHighLevel shows the visit, the deal and the notes, and a colleague can step in at any moment.</p>
+    <dl class="facts"><div><dt>Built with</dt><dd>GoHighLevel API, JavaScript, Cloudflare Workers AI</dd></div><div><dt>Useful when</dt><dd>You lose jobs because nobody can pick up</dd></div><div><dt>Test result</dt><dd id="result">It never names a price, and no time was booked twice in the tests</dd></div></dl>
 
     <section class="panel">
       <h2>You are the customer</h2>
-      <p class="muted" style="margin:0 0 18px">Call, get no answer, then reply to the texts. Click a message or write your own.</p>
+      <p class="muted" style="margin:0 0 18px">You called and nobody picked up. Now reply to the text. Click a message or write your own.</p>
       <div class="stage">
         <div class="phone"><div class="phone__top">Wrenhollow Painting<small>Your phone</small></div><div class="chat" id="chat" role="log" aria-live="polite" tabindex="0" aria-label="Messages"></div>
           <div class="pick"><div class="pick__list" id="pick"></div><form id="form" hidden><input type="text" id="own" maxlength="400" placeholder="Or write your own" aria-label="Your message" autocomplete="off" /><button class="btn" type="submit">Send</button></form><p class="muted" id="hint" aria-live="polite" style="margin:10px 0 0;font-size:.92rem"></p></div></div>
@@ -64,17 +64,22 @@
     </section>
     <section class="panel">
       <h2>The same desk in GoHighLevel</h2>
-      <p class="muted" style="margin:0 0 16px">From a real GoHighLevel test account. The customers are invented, the answers were sent by the desk.</p>
+      <p class="muted" style="margin:0 0 16px">From a real GoHighLevel test account. The customers are sample data, the answers were sent by the desk.</p>
       <figure><a href="conversation.png"><img class="shot" src="conversation.png?v=2" width="1600" height="1488" loading="lazy" alt="Conversation in GoHighLevel: the customer asks for an afternoon, gets three free times, picks the second one and is booked" /></a><figcaption>The customer asks for an afternoon, picks "the second one", and the visit is in the calendar. January 1 was blocked there, so it was not offered.</figcaption></figure>
       <figure><a href="board.png"><img class="shot" src="board.png?v=2" width="2365" height="1177" loading="lazy" alt="Board in GoHighLevel with the steps New call, Visit booked, Needs a person and Closed" /></a><figcaption>The board keeps itself up to date: who is new, who has a visit, and who needs a person.</figcaption></figure>
     </section>
-    <section class="panel"><h2>How it was tested</h2><ul class="plain" id="tests"><!--tests--><li>AI read 30 new messages it had never seen: 26 were right in every detail. On the first 40, which I used to improve the instructions, it was 34 (21 before).</li><li>The four misses: "Friday works for us" was not matched to the offered Friday. "My wife will open the door" was taken for a thank you, so nobody answered it. One request to stop was also marked as upset. And a message that pretended to be a system message chose a time.</li><li>88 automatic tests run without AI: two people take the same time, a caller rings twice, STOP arrives in the middle of a booking, a photo comes without words, the program restarts halfway.</li><li>In a real GoHighLevel account: offer, book, move and cancel a visit, two customers who pick the same time in the same second, an unhappy customer, "no more texts", a blocked holiday, and a moment when AI is down.</li><li>An independent review found that a STOP could be missed right after a restart, and that AI had to recognise STOP in other words. Both are repaired: the clear ways to say it now work without AI, and each has its own test.</li><!--/tests--></ul></section>
+    <section class="panel"><h2>How it was tested</h2><ul class="plain" id="tests"><!--tests--><li>AI read 30 new messages it had never seen: 26 were right in every detail. On the first 40, which I used to improve the instructions, it was 34 (21 before).</li><li>The four misses: "Friday works for us" was not matched to the offered Friday. "My wife will open the door" was taken for a thank you, so nobody answered it. One request to stop was also marked as upset. And a message that pretended to be a system message chose a time.</li><li>97 automatic tests run without AI: two people take the same time, a caller rings twice, STOP arrives in the middle of a booking, a photo comes without words, the program restarts halfway.</li><li>In a real GoHighLevel account: offer, book, move and cancel a visit, two customers who pick the same time in the same second, an unhappy customer, "no more texts", a blocked holiday, and a moment when AI is down.</li><li>A separate AI review found that a STOP could be missed right after a restart, and that AI had to recognise STOP in other words. Both are repaired: the clear ways to say it now work without AI, and each has its own test.</li><!--/tests--></ul></section>
     <section class="panel">
-      <h2>What it does not do</h2>
+      <h2>What I connect for you</h2>
       <ul class="plain">
-        <li><b>No real phone call or text was sent.</b> The test account has no phone number, so I tried it with chat messages there. On this page, GoHighLevel is a small copy in your browser.</li>
-        <li><b>It does not replace the registration for texting.</b> In the US, a business has to register before it may text customers (A2P 10DLC). That takes time, so start with it.</li>
-        <li><b>It does not talk on the phone.</b> It answers in writing.</li>
+        <li><b>Your phone number.</b> The test account has none, so no real call or text was sent yet. Everything was tried with chat messages in GoHighLevel. On this page, GoHighLevel is a small copy in your browser.</li>
+        <li><b>The registration for texting.</b> In the US, a business has to register before it may text customers (A2P 10DLC). That takes time, so I start with it.</li>
+        <li><b>Your towns, questions and texts.</b> It answers in writing, not on the phone.</li>
+      </ul>
+      <h2 style="margin-top:24px">Good to know</h2>
+      <ul class="plain">
+        <li>The first text goes out right after the missed call, also at night. Only the reminder waits for the day.</li>
+        <li>A customer your team already wrote to gets "a colleague will call you back" and not the questions for new customers.</li>
         <li><b>AI can misread a message.</b> In the tests, the worst result was a wrong time for that customer's own visit. It cannot name a price, see another customer or change someone else's booking.</li>
       </ul>
     </section>
@@ -91,9 +96,9 @@
       <h2>For your business</h2>
       <p style="margin:0">The towns, the questions and the texts are in one file and the free times come from your calendar, so it fits a plumber, a roofer or a cleaning company too. Your team keeps working in GoHighLevel as before.</p>
       <p style="margin:12px 0 0">I am Adnane, a freelancer from Madrid: Top Rated Plus on Upwork, with 85 finished projects.</p>
-      <p class="row" style="margin:16px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your calls</a><a class="btn" href="https://github.com/AdnaneRkik/gohighlevel-missed-call">Read the code</a></p>
+      <p class="row" style="margin:16px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your calls</a><a class="btn" href="https://github.com/AdnaneRkik/gohighlevel-missed-call">Read the code</a><a class="btn" href="https://adnaneautomations.com/about#faq">Common questions</a></p>
     </section>
-    <p class="muted" style="margin:0">Wrenhollow Painting and its customers are invented. GoHighLevel is a trademark of its owner, and this project is not made by HighLevel.</p>
+    <p class="muted" style="margin:0">Wrenhollow Painting is an example company and its customers are sample data. GoHighLevel is a trademark of its owner, and this project is not made by HighLevel.</p>
   </main>
   <script type="module" src="page.js?v=4"></script>
 </body>
