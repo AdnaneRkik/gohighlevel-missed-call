@@ -1,5 +1,7 @@
 # Missed Call Desk for GoHighLevel
 
+[![Tests](https://github.com/AdnaneRkik/gohighlevel-missed-call/actions/workflows/tests.yml/badge.svg)](https://github.com/AdnaneRkik/gohighlevel-missed-call/actions/workflows/tests.yml)
+
 A painter on a ladder cannot pick up the phone. This desk texts the caller back, asks what should be painted and where, books the estimate visit in the GoHighLevel calendar and asks for the street address. A colleague can take over at any moment.
 
 Wrenhollow Painting is an example company with sample customers. The desk runs in a real GoHighLevel test account. [Try it in the browser](https://adnaneautomations.com/demos/missed-call-desk/).
